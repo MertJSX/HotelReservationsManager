@@ -1,0 +1,40 @@
+@model SystemForManagingHotel.Models.Room
+<form class="edit-menu" action="/edit-room/@Model.Id" method="post" id="edit-room">
+    <h1>Промяна на стая</h1>
+    <label for="name">Име на стая:</label>
+    <input type="text" value="@Model.Name" name="Name" placeholder="Име на стая" autocomplete="off"><br>
+    <label for="capacity">Капацитет:</label>
+    <input type="number" value="@Model.Capacity" name="Capacity" placeholder="Капацитет" autocomplete="off"><br>
+    <label for="price">Цена:</label>
+    <input type="text" value="@Model.Price" name="Price" placeholder="Цена" autocomplete="off"><br>
+    <label for="free">Статус:</label>
+    <select name="free">
+        @if (Model.Free == true) {
+            <option value="true" selected>Свободна</option>
+            <option value="false">Заета</option>
+        } else {
+            <option value="true">Свободна</option>
+            <option value="false" selected>Заета</option>
+        }
+    </select><br>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i>Запази промените</button>
+    <button type="button" class="bg-red" onclick="askDeleteQuestion()"><i class="fa-solid fa-trash"></i>Изтрий стая</button>
+</form>
+
+<form class="delete-menu hidden" action="/delete-room/@Model.Id" method="post" id="delete-room">
+    <h1>Наистина ли искате да изтриете стая @Model.Name?</h1>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i>Да</button>
+    <button type="button" class="bg-red" onclick="askDeleteQuestion()"><i class="fa-solid fa-trash"></i>Не</button>
+</form>
+
+<script>
+    function askDeleteQuestion() {
+        if (document.getElementById("delete-room").classList.contains("hidden")) {
+            document.getElementById("delete-room").classList.remove("hidden");
+            document.getElementById("edit-room").classList.add("hidden");
+        } else {
+            document.getElementById("delete-room").classList.add("hidden");
+            document.getElementById("edit-room").classList.remove("hidden");
+        }
+    }
+</script>

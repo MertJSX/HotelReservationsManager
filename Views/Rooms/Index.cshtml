@@ -1,0 +1,65 @@
+@model IEnumerable<SystemForManagingHotel.Models.Room>
+<div class="table-container">
+    <div class="toolbar">
+        <div class="searchbar">
+            <input id="search-input" type="text" class="toolbar-input" placeholder="Потърси стая" autocomplete="off">
+            <a id="search-btn" class="toolbar-button" href="?search=">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+        </div>
+        <a class="toolbar-create-btn toolbar-button" href="/create-room">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+    </div>
+    <table>
+        <tr class="table-titles">
+            <th>Име</th>
+            <th>Капацитет</th>
+            <th>Цена</th>
+            <th>Статус</th>
+
+        </tr>
+        @foreach (var element in Model) {
+            <tr>
+                <th>@element.Name</th>
+                <th>@element.Capacity</th>
+                <th>@element.Price лв.</th>
+                <th>@(element.Free == true ? "Свободна" : "Заета")</th>
+                <th>
+                    <a href="/rooms/@element.Id">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                </th>
+            </tr>
+        }
+    </table>
+    <div class="data-show">
+        @foreach (var element in Model) {
+            <div class="data-show-element">
+                <h1>Име:<br> <span>@element.Name</span></h1>
+                <h1>Капацитет:<br> <span>@element.Capacity</span></h1>
+                <h1>Цена:<br> <span>@element.Price</span></h1>
+                <h1>Състояние:<br> <span>@(element.Free == true ? "Свободна" : "Заета")</span></h1>
+                <button>
+                    <a href="/rooms/@element.Id">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                </button>
+            </div>
+        }
+    </div>
+<script>
+    document.getElementById("search-input").addEventListener("keyup", (event) => {
+        document.getElementById("search-btn").setAttribute("href", `?search=${document.getElementById("search-input").value}`)
+        if (event.key == "Enter") {
+            window.location.href = document.getElementById("search-btn").getAttribute("href");
+        }
+    })
+    if ("@ViewBag.SearchName" != "") {
+        let searchName = "@ViewBag.SearchName";
+        document.getElementById("search-input").focus();
+        document.getElementById("search-input").value = searchName;
+        document.getElementById("search-btn").setAttribute("href", `?search=${searchName}`)
+    }
+</script>
+</div>

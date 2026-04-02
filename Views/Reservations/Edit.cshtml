@@ -1,0 +1,34 @@
+@model SystemForManagingHotel.Models.Reservation
+<form class="edit-menu" action="/edit-reservation/@Model.Id" method="post" id="edit-res">
+    <h1>Промяна на резервация</h1>
+    <label for="customerEgn">ЕГН на клиента:</label>
+    <input type="text" value="@Model.CustomerEgn" name="CustomerEgn" placeholder="ЕГН на клиента" autocomplete="off"><br>
+    <label for="room">Стая:</label>
+    <input type="text" value="@Model.Room" name="Room" placeholder="Стая" autocomplete="off"><br>
+    <label for="checkinDate">Дата на настаняване:</label>
+    <input type="date" value="@Model.CheckinDate" name="CheckinDate" placeholder="Дата на настаняване" autocomplete="off"><br>
+    <label for="releaseDate">Дата на напускане:</label>
+    <input type="date" value="@Model.ReleaseDate" name="ReleaseDate" placeholder="Дата на напускане" autocomplete="off"><br>
+    <label for="price">Цена:</label>
+    <input type="number" value="@Model.Price" name="Price" placeholder="Цена" autocomplete="off"><br>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i>Запази промените</button>
+    <button type="button" class="bg-red" onclick="askDeleteQuestion()"><i class="fa-solid fa-trash"></i>Изтрий резервация</button>
+</form>
+
+<form class="delete-menu hidden" action="/delete-reservation/@Model.Id" method="post" id="delete-res">
+    <h1>Наистина ли искате да изтриете резервацията за клиент с ЕГН @Model.CustomerEgn?</h1>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i>Да</button>
+    <button type="button" class="bg-red" onclick="askDeleteQuestion()"><i class="fa-solid fa-trash"></i>Не</button>
+</form>
+
+<script>
+    function askDeleteQuestion() {
+        if (document.getElementById("delete-res").classList.contains("hidden")) {
+            document.getElementById("delete-res").classList.remove("hidden");
+            document.getElementById("edit-res").classList.add("hidden");
+        } else {
+            document.getElementById("delete-res").classList.add("hidden");
+            document.getElementById("edit-res").classList.remove("hidden");
+        }
+    }
+</script>

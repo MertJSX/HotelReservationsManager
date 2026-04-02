@@ -1,0 +1,34 @@
+@model SystemForManagingHotel.Models.Employee
+<form class="edit-menu" action="/employees/edit-employee/@Model.Id" method="post" id="edit-emp">
+    <h1>Промяна на служител</h1>
+    <label for="username">Потребителско Име:</label>
+    <input type="text" value="@Model.Username" name="Username" placeholder="Потребителско име" autocomplete="off"><br>
+    <label for="realname">Собствено Име:</label>
+    <input type="text" value="@Model.Realname" name="Realname" placeholder="Собствено Име" autocomplete="off"><br>
+    <label for="email">Имейл:</label>
+    <input type="email" value="@Model.Email" name="Email" placeholder="Имейл" autocomplete="off"><br>
+    <label for="egn">ЕГН:</label>
+    <input type="text" value="@Model.Egn" name="Egn" placeholder="ЕГН" autocomplete="off"><br>
+    <label for="password">Парола:</label>
+    <input type="text" value="@Model.Password" name="Password" placeholder="Парола" autocomplete="off"><br>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i>Запази промените</button>
+    <button type="button" class="bg-red" onclick="askDeleteQuestion()"><i class="fa-solid fa-trash"></i>Изтрий служител</button>
+</form>
+
+<form class="delete-menu hidden" action="/employees/delete-employee/@Model.Id" method="post" id="delete-emp">
+    <h1>Наистина ли искате да изтриете @Model.Realname?</h1>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i>Да</button>
+    <button type="button" class="bg-red" onclick="askDeleteQuestion()"><i class="fa-solid fa-trash"></i>Не</button>
+</form>
+
+<script>
+    function askDeleteQuestion() {
+        if (document.getElementById("delete-emp").classList.contains("hidden")) {
+            document.getElementById("delete-emp").classList.remove("hidden");
+            document.getElementById("edit-emp").classList.add("hidden");
+        } else {
+            document.getElementById("delete-emp").classList.add("hidden");
+            document.getElementById("edit-emp").classList.remove("hidden");
+        }
+    }
+</script>
