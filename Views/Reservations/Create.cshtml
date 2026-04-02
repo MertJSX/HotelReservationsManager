@@ -1,0 +1,112 @@
+<form class="create-menu" action="/create-reservation" method="post">
+  <h1>Нова резервация</h1>
+  <label for="customerEgn">ЕГН на клиента:</label>
+  <input
+    type="text"
+    id="customerEgn"
+    name="CustomerEgn"
+    placeholder="ЕГН"
+    autocomplete="off"
+    required
+  /><br />
+  <label for="room">Стая за резервация:</label>
+  <input
+    type="text"
+    id="room"
+    name="Room"
+    placeholder="Стая"
+    autocomplete="off"
+    required
+  /><br />
+  <label for="checkinDate">Дата на настаняване:</label>
+  <input
+    type="date"
+    id="checkinDate"
+    name="CheckinDate"
+    required
+  /><br />
+  <label for="releaseDate">Дата на напускане:</label>
+  <input
+    type="date"
+    id="releaseDate"
+    name="ReleaseDate"
+    required
+  /><br />
+  <label for="price">Цена:</label>
+  <input
+    type="number"
+    id="price"
+    name="Price"
+    placeholder="Цена"
+    autocomplete="off"
+    required
+  /><br />
+  <p class="error hidden" id="error"></p>
+  <button type="submit">СЪЗДАЙ</button>
+</form>
+<script>
+  document.getElementById("customerEgn").focus()
+  function checkForAvailabilityAndPrice() {
+    const customerEgn = document.getElementById("customerEgn").value;
+    const room = document.getElementById("room").value;
+    const checkinDate = document.getElementById("checkinDate").value;
+    const releaseDate = document.getElementById("releaseDate").value;
+    if (
+      customerEgn != null &&
+      customerEgn != "" &&
+      room != null &&
+      room != "" &&
+      checkinDate != null &&
+      checkinDate != "" &&
+      releaseDate != null &&
+      releaseDate != ""
+    ) {
+      fetch("/calculate-reservation-price", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          customerEgn: customerEgn,
+          roomName: room,
+          checkinDate: checkinDate,
+          releaseDate: releaseDate,
+        }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.err) {
+            document.getElementById("error").innerText = data.err;
+            if (document.getElementById("error").classList.contains("hidden")) {
+              document.getElementById("error").classList.remove("hidden");
+            }
+            return
+          }
+
+          if (!document.getElementById("error").classList.contains("hidden")) {
+            document.getElementById("error").classList.add("hidden");
+          }
+
+          if (document.getElementById("price").value == "") {
+            document.getElementById("price").value = data.price;
+          }
+        })
+        .catch((error) => {
+          console.error(
+            "Неочаквана грешка!",
+            error
+          );
+
+          document.getElementById("error").innerText =
+            "Неочаквана грешка!";
+          if (document.getElementById("error").classList.contains("hidden")) {
+            document.getElementById("error").classList.remove("hidden");
+          }
+        });
+    }
+  }
+
+  document.getElementById("price").addEventListener("focus", (event) => {
+    checkForAvailabilityAndPrice();
+  });
+</script>

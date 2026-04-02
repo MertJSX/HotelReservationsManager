@@ -1,0 +1,69 @@
+@model IEnumerable<SystemForManagingHotel.Models.Reservation>
+<div class="table-container">
+    <div class="toolbar">
+        <div class="searchbar">
+            <input id="search-input" type="text" class="toolbar-input" placeholder="Потърси резервация" autocomplete="off">
+            <a id="search-btn" class="toolbar-button" href="?search=">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+        </div>
+        <a class="toolbar-create-btn toolbar-button" href="/create-reservation">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+    </div>
+    <table>
+        <tr class="table-titles">
+            <th>ЕГН на клиент</th>
+            <th>Стая</th>
+            <th>Дата на настаняване</th>
+            <th>Дата на освобождаване</th>
+            <th>Цена</th>
+        </tr>
+        @foreach (var reservation in Model) {
+            <tr>
+                <th>@reservation.CustomerEgn</th>
+                <th>@reservation.Room</th>
+                <th>@reservation.CheckinDate</th>
+                <th>@reservation.ReleaseDate</th>
+                <th>@reservation.Price лв.</th>
+                <th>
+                    <a href="/reservations/@reservation.Id">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                </th>
+            </tr>
+        }
+    </table>
+    <div class="data-show">
+        @foreach (var reservation in Model) {
+            <div class="data-show-element">
+                <h1>ЕГН на клиент:<br> <span>@reservation.CustomerEgn</span></h1>
+                <h1>Стая:<br> <span>@reservation.Room</span></h1>
+                <h1>Дата на настаняване:<br> <span>@reservation.CheckinDate</span></h1>
+                <h1>Дата на освобождаване:<br> <span>@reservation.ReleaseDate</span></h1>
+                <h1>Цена:<br> <span>@reservation.Price лв.</span></h1>
+                <button>
+                    <a href="/reservations/@reservation.Id">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                </button>
+            </div>
+        }
+    </div>
+<script>
+    document.getElementById("search-input").addEventListener("keyup", (event) => {
+        document.getElementById("search-btn").setAttribute("href", `?search=${document.getElementById("search-input").value}`)
+        if (event.key == "Enter") {
+            window.location.href = document.getElementById("search-btn").getAttribute("href");
+        }
+    })
+    if ("@ViewBag.SearchEgn" != "") {
+        let searchName = "@ViewBag.SearchEgn";
+        document.getElementById("search-input").focus();
+        document.getElementById("search-input").value = searchName;
+        document.getElementById("search-btn").setAttribute("href", `?search=${searchName}`)
+    }
+
+    
+</script>
+</div>

@@ -1,0 +1,76 @@
+@if (ViewBag.UserData != null) {
+<h1 class="greeting">
+  👋Здравей, @ViewBag.UserData.Realname! Готов ли си за работа?
+</h1>
+} else {
+<h1 class="greeting"><i class="fa-solid fa-hammer"></i>Администратор</h1>
+}
+<div class="stats">
+  <div class="specific-stat" onclick="sendLocation('/rooms')">
+    <div>
+      <h2 class="label">Заети Стаи:</h2>
+      <h1 class="main-info">
+        @ViewBag.Stats.OccupiedRooms / @ViewBag.Stats.TotalRooms
+      </h1>
+    </div>
+    <i class="fa-solid fa-bed"></i>
+  </div>
+  <div class="specific-stat">
+    <div>
+      <h2 class="label">Печалба за месеца:</h2>
+      <h1 class="main-info">@ViewBag.Stats.TotalProfit лв</h1>
+    </div>
+    <i class="fa-solid fa-coins"></i>
+  </div>
+  <div class="specific-stat" onclick="sendLocation('/reservations')">
+    <div>
+      <h2 class="label">Резервации за месеца:</h2>
+      <h1 class="main-info">@ViewBag.Stats.MonthlyReservations</h1>
+    </div>
+    <i class="fa-solid fa-bell-concierge"></i>
+  </div>
+  <div class="specific-stat" onclick="sendLocation('/employees')">
+    <div>
+      <h2 class="label">Служители:</h2>
+      <h1 class="main-info">@ViewBag.Stats.EmployeeCount</h1>
+    </div>
+    <i class="fa-solid fa-user-tie"></i>
+  </div>
+  <div class="specific-stat" onclick="sendLocation('/customers')">
+      <div>
+        <h2 class="label">Клиенти:</h2>
+        <h1 class="main-info">@ViewBag.Stats.CustomerCount</h1>
+      </div>
+      <i class="fa-solid fa-users"></i>
+  </div>
+</div>
+
+<div class="chart-container">
+  <canvas width="250px" height="250px" id="free-rooms"></canvas>
+</div>
+
+<script>
+  function sendLocation(url) {
+    window.location.href = url;
+  }
+  const ctxFreeRooms = document.getElementById("free-rooms").getContext("2d");
+  const freeRoomsChart = new Chart(ctxFreeRooms, {
+    type: "pie",
+    data: {
+      labels: ["Свободни стаи", "Заети стаи"],
+      datasets: [
+        {
+          data: [
+            "@(ViewBag.Stats.TotalRooms - ViewBag.Stats.OccupiedRooms)",
+            "@(ViewBag.Stats.OccupiedRooms)",
+          ],
+          backgroundColor: ["#087940", "#141414"],
+        },
+      ],
+    },
+    options: {
+      responsive: false,
+      maintainAspectRatio: false,
+    },
+  });
+</script>
