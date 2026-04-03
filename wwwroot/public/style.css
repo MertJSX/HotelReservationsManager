@@ -581,3 +581,12 @@ body {
     }
   }
 }
+
+.currency-symbol {
+  font-size: 0.7em;
+  margin-left: 2px;
+  vertical-align: middle;
+  opacity: 0.9;
+  font-weight: normal;
+}
+

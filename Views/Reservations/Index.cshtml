@@ -25,7 +25,7 @@
                 <th>@reservation.Room</th>
                 <th>@reservation.CheckinDate</th>
                 <th>@reservation.ReleaseDate</th>
-                <th>@reservation.Price лв.</th>
+                <th>@reservation.Price <span class="currency-symbol">EUR</span></th>
                 <th>
                     <a href="/reservations/@reservation.Id">
                         <i class="fa-solid fa-pen"></i>
@@ -41,7 +41,7 @@
                 <h1>Стая:<br> <span>@reservation.Room</span></h1>
                 <h1>Дата на настаняване:<br> <span>@reservation.CheckinDate</span></h1>
                 <h1>Дата на освобождаване:<br> <span>@reservation.ReleaseDate</span></h1>
-                <h1>Цена:<br> <span>@reservation.Price лв.</span></h1>
+                <h1>Цена:<br> <span>@reservation.Price <span class="currency-symbol">EUR</span></span></h1>
                 <button>
                     <a href="/reservations/@reservation.Id">
                         <i class="fa-solid fa-pen"></i>

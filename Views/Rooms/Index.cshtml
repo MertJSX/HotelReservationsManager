@@ -23,7 +23,7 @@
             <tr>
                 <th>@element.Name</th>
                 <th>@element.Capacity</th>
-                <th>@element.Price лв.</th>
+                <th>@element.Price <span class="currency-symbol">EUR</span></th>
                 <th>@(element.Free == true ? "Свободна" : "Заета")</th>
                 <th>
                     <a href="/rooms/@element.Id">
@@ -38,7 +38,7 @@
             <div class="data-show-element">
                 <h1>Име:<br> <span>@element.Name</span></h1>
                 <h1>Капацитет:<br> <span>@element.Capacity</span></h1>
-                <h1>Цена:<br> <span>@element.Price</span></h1>
+                <h1>Цена:<br> <span>@element.Price <span class="currency-symbol">EUR</span></span></h1>
                 <h1>Състояние:<br> <span>@(element.Free == true ? "Свободна" : "Заета")</span></h1>
                 <button>
                     <a href="/rooms/@element.Id">
