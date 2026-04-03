@@ -11,18 +11,23 @@ namespace SystemForManagingHotel.Models
         [Column("id")]
         public int Id { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете ЕГН на клиента!")]
         [Column("customerEgn")]
         public string CustomerEgn { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете стая!")]
         [Column("room")]
         public string Room { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете дата на настаняване!")]
         [Column("checkinDate")]
         public string CheckinDate { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете дата на напускане!")]
         [Column("releaseDate")]
         public string ReleaseDate { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете цена!")]
         [Column("price")]
         public string Price { get; set; }
 

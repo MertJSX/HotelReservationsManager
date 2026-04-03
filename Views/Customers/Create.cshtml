@@ -1,7 +1,19 @@
+@model SystemForManagingHotel.Models.Customer
+
 <form class="create-menu" action="/create-customer" method="post">
     <h1>Нов клиент</h1>
-    <input type="text" name="Realname" placeholder="Собствено Име" autocomplete="off" required><br>
-    <input type="email" name="Email" placeholder="Имейл" autocomplete="off"><br>
-    <input type="text" name="Egn" placeholder="ЕГН" autocomplete="off" required><br>
+    
+    <label for="Realname">Собствено Име:</label>
+    <input type="text" asp-for="Realname" placeholder="Собствено Име" autocomplete="off">
+    <span asp-validation-for="Realname" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+    <label for="Email">Имейл:</label>
+    <input type="email" asp-for="Email" placeholder="Имейл" autocomplete="off">
+    <span asp-validation-for="Email" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+    <label for="Egn">ЕГН:</label>
+    <input type="text" asp-for="Egn" placeholder="ЕГН" autocomplete="off">
+    <span asp-validation-for="Egn" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
     <button type="submit">СЪЗДАЙ</button>
 </form>

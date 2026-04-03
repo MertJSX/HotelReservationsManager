@@ -11,12 +11,15 @@ namespace SystemForManagingHotel.Models
         [Column("id")]
         public int Id { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете собствено име!")]
         [Column("realname")]
         public string Realname { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете имейл!")]
         [Column("email")]
         public string Email { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете ЕГН!")]
         [Column("egn")]
         public string Egn { get; set; }
 

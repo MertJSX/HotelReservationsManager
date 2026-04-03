@@ -62,6 +62,13 @@ namespace SystemForManagingHotel.Controllers
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "customers";
 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Нов клиент";
+                ViewBag.Style = "/public/menu.css";
+                return View(customer);
+            }
+
             var existing = await _context.Customers.FirstOrDefaultAsync(c => c.Egn == customer.Egn);
             if (existing != null)
             {

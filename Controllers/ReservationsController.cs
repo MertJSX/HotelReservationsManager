@@ -80,6 +80,13 @@ namespace SystemForManagingHotel.Controllers
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "reservations";
 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Нова резервация";
+                ViewBag.Style = "/public/menu.css";
+                return View(reservation);
+            }
+
             _context.Reservations.Add(reservation);
             await _context.SaveChangesAsync();
 

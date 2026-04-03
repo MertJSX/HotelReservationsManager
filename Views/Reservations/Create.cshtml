@@ -1,46 +1,28 @@
+@model SystemForManagingHotel.Models.Reservation
+
 <form class="create-menu" action="/create-reservation" method="post">
   <h1>Нова резервация</h1>
+  
   <label for="customerEgn">ЕГН на клиента:</label>
-  <input
-    type="text"
-    id="customerEgn"
-    name="CustomerEgn"
-    placeholder="ЕГН"
-    autocomplete="off"
-    required
-  /><br />
+  <input type="text" asp-for="CustomerEgn" id="customerEgn" placeholder="ЕГН" autocomplete="off" />
+  <span asp-validation-for="CustomerEgn" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
   <label for="room">Стая за резервация:</label>
-  <input
-    type="text"
-    id="room"
-    name="Room"
-    placeholder="Стая"
-    autocomplete="off"
-    required
-  /><br />
+  <input type="text" asp-for="Room" id="room" placeholder="Стая" autocomplete="off" />
+  <span asp-validation-for="Room" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
   <label for="checkinDate">Дата на настаняване:</label>
-  <input
-    type="date"
-    id="checkinDate"
-    name="CheckinDate"
-    required
-  /><br />
+  <input type="date" asp-for="CheckinDate" id="checkinDate" />
+  <span asp-validation-for="CheckinDate" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
   <label for="releaseDate">Дата на напускане:</label>
-  <input
-    type="date"
-    id="releaseDate"
-    name="ReleaseDate"
-    required
-  /><br />
+  <input type="date" asp-for="ReleaseDate" id="releaseDate" />
+  <span asp-validation-for="ReleaseDate" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
   <label for="price">Цена:</label>
-  <input
-    type="number"
-    id="price"
-    name="Price"
-    placeholder="Цена"
-    autocomplete="off"
-    required
-  /><br />
+  <input type="number" step="0.01" asp-for="Price" id="price" placeholder="Цена" autocomplete="off" />
+  <span asp-validation-for="Price" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
   <p class="error hidden" id="error"></p>
   <button type="submit">СЪЗДАЙ</button>
 </form>
