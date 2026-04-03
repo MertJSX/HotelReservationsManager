@@ -1,9 +1,27 @@
+@model SystemForManagingHotel.Models.Employee
+
 <form class="create-menu" action="/employees/create-employee" method="post">
     <h1>Нов служител</h1>
-    <input type="text" name="Username" placeholder="Потребителско име" autocomplete="off" required><br>
-    <input type="text" name="Realname" placeholder="Собствено Име" autocomplete="off" required><br>
-    <input type="email" name="Email" placeholder="Имейл" autocomplete="off" required><br>
-    <input type="text" name="Egn" placeholder="ЕГН" autocomplete="off" required><br>
-    <input type="password" name="Password" placeholder="Парола" autocomplete="off" required><br>
+    
+    <label for="Username">Потребителско име:</label>
+    <input type="text" asp-for="Username" placeholder="Потребителско име" autocomplete="off">
+    <span asp-validation-for="Username" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+    <label for="Realname">Собствено Име:</label>
+    <input type="text" asp-for="Realname" placeholder="Собствено Име" autocomplete="off">
+    <span asp-validation-for="Realname" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+    <label for="Email">Имейл:</label>
+    <input type="email" asp-for="Email" placeholder="Имейл" autocomplete="off">
+    <span asp-validation-for="Email" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+    <label for="Egn">ЕГН:</label>
+    <input type="text" asp-for="Egn" placeholder="ЕГН" autocomplete="off">
+    <span asp-validation-for="Egn" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+    <label for="Password">Парола:</label>
+    <input type="password" asp-for="Password" placeholder="Парола" autocomplete="off">
+    <span asp-validation-for="Password" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
     <button type="submit">СЪЗДАЙ</button>
 </form>
