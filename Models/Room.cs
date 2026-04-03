@@ -11,12 +11,15 @@ namespace SystemForManagingHotel.Models
         [Column("id")]
         public int Id { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете име на стаята!")]
         [Column("name")]
         public string Name { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете капацитет!")]
         [Column("capacity")]
         public double? Capacity { get; set; }
 
+        [Required(ErrorMessage = "Моля въведете цена!")]
         [Column("price")]
         public double? Price { get; set; }
 
