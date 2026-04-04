@@ -47,6 +47,21 @@ namespace SystemForManagingHotel.Controllers
             return View(rooms);
         }
 
+        [HttpGet("api/rooms/search")]
+        public async Task<IActionResult> SearchRooms(string query)
+        {
+            if (!IsAuthenticated()) return Unauthorized();
+
+            var q = _context.Rooms.AsQueryable();
+            if (!string.IsNullOrEmpty(query))
+            {
+                q = q.Where(r => EF.Functions.Like(r.Name, $"%{query}%"));
+            }
+            
+            var result = await q.Select(r => new { name = r.Name }).Take(20).ToListAsync();
+            return Json(result);
+        }
+
         [HttpGet("rooms/{id}")]
         public async Task<IActionResult> Edit(int id)
         {

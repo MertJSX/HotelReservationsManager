@@ -20,6 +20,7 @@ namespace SystemForManagingHotel.Models
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Моля въведете ЕГН!")]
+        [MaxLength(10, ErrorMessage = "ЕГН трябва да бъде до 10 символа!")]
         [Column("egn")]
         public string Egn { get; set; }
 

@@ -12,6 +12,7 @@ namespace SystemForManagingHotel.Models
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Моля въведете ЕГН на клиента!")]
+        [MaxLength(10, ErrorMessage = "ЕГН трябва да бъде до 10 символа!")]
         [Column("customerEgn")]
         public string CustomerEgn { get; set; }
 

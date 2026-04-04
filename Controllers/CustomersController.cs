@@ -43,6 +43,21 @@ namespace SystemForManagingHotel.Controllers
             return View(customers);
         }
 
+        [HttpGet("api/customers/search")]
+        public async Task<IActionResult> SearchCustomers(string query)
+        {
+            if (!IsAuthenticated()) return Unauthorized();
+
+            var q = _context.Customers.AsQueryable();
+            if (!string.IsNullOrEmpty(query))
+            {
+                q = q.Where(c => EF.Functions.Like(c.Egn, $"%{query}%") || EF.Functions.Like(c.Realname, $"%{query}%"));
+            }
+            
+            var result = await q.Select(c => new { egn = c.Egn, name = c.Realname }).Take(20).ToListAsync();
+            return Json(result);
+        }
+
         [HttpGet("create-customer")]
         public IActionResult Create()
         {

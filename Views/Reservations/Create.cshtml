@@ -3,13 +3,15 @@
 <form class="create-menu" action="/create-reservation" method="post">
   <h1>Нова резервация</h1>
   
-  <label for="customerEgn">ЕГН на клиента:</label>
-  <input type="text" asp-for="CustomerEgn" id="customerEgn" placeholder="ЕГН" autocomplete="off" />
-  <span asp-validation-for="CustomerEgn" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+  <label for="customerEgn">Клиент (Търсене и избор по ЕГН):</label>
+  <input type="text" asp-for="CustomerEgn" id="customerEgn" list="customerList" placeholder="Въведете име или ЕГН..." autocomplete="off" style="margin-bottom: 5px;" />
+  <datalist id="customerList"></datalist>
+  <span asp-validation-for="CustomerEgn" style="color:red; font-size: 14px; display:block; margin-top:0px; margin-bottom:10px;"></span>
 
-  <label for="room">Стая за резервация:</label>
-  <input type="text" asp-for="Room" id="room" placeholder="Стая" autocomplete="off" />
-  <span asp-validation-for="Room" style="color:red; font-size: 14px; display:block; margin-top:-10px; margin-bottom:10px;"></span>
+  <label for="room">Стая (Търсене и избор по име):</label>
+  <input type="text" asp-for="Room" id="room" list="roomList" placeholder="Въведете име на стая..." autocomplete="off" style="margin-bottom: 5px;" />
+  <datalist id="roomList"></datalist>
+  <span asp-validation-for="Room" style="color:red; font-size: 14px; display:block; margin-top:0px; margin-bottom:10px;"></span>
 
   <label for="checkinDate">Дата на настаняване:</label>
   <input type="date" asp-for="CheckinDate" id="checkinDate" />
@@ -27,7 +29,48 @@
   <button type="submit">СЪЗДАЙ</button>
 </form>
 <script>
-  document.getElementById("customerEgn").focus()
+  document.getElementById("customerEgn").focus();
+
+  document.getElementById("customerEgn").addEventListener("input", function() {
+      const query = this.value;
+      fetch(`/api/customers/search?query=${encodeURIComponent(query)}`)
+          .then(response => response.json())
+          .then(data => {
+              const datalist = document.getElementById("customerList");
+              datalist.innerHTML = '';
+              data.forEach(customer => {
+                  const option = document.createElement("option");
+                  option.value = customer.egn;
+                  option.textContent = customer.name;
+                  datalist.appendChild(option);
+              });
+          })
+          .catch(error => console.error("Error fetching customers:", error));
+  });
+
+  // Инициализираме зареждането при отваряне на страницата
+  setTimeout(() => document.getElementById("customerEgn").dispatchEvent(new Event("input")), 100);
+
+  document.getElementById("room").addEventListener("input", function() {
+      const query = this.value;
+      fetch(`/api/rooms/search?query=${encodeURIComponent(query)}`)
+          .then(response => response.json())
+          .then(data => {
+              const datalist = document.getElementById("roomList");
+              datalist.innerHTML = '';
+              data.forEach(room => {
+                  const option = document.createElement("option");
+                  option.value = room.name;
+                  option.textContent = room.name;
+                  datalist.appendChild(option);
+              });
+          })
+          .catch(error => console.error("Error fetching rooms:", error));
+  });
+
+  setTimeout(() => document.getElementById("room").dispatchEvent(new Event("input")), 100);
+
+
   function checkForAvailabilityAndPrice() {
     const customerEgn = document.getElementById("customerEgn").value;
     const room = document.getElementById("room").value;
