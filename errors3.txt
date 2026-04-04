@@ -1,0 +1,23 @@
+  Determining projects to restore...
+F:\HotelReservationsManager\HotelReservationsManager\HotelReservationsManager.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Session will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary. [F:\HotelReservationsManager\HotelReservationsManager\Tests\HotelReservationsManager.Tests.csproj]
+  All projects are up-to-date for restore.
+F:\HotelReservationsManager\HotelReservationsManager\HotelReservationsManager.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Session will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.
+  HotelReservationsManager -> F:\HotelReservationsManager\HotelReservationsManager\bin\Debug\net10.0\HotelReservationsManager.dll
+  HotelReservationsManager.Tests -> F:\HotelReservationsManager\HotelReservationsManager\Tests\bin\Debug\net10.0\HotelReservationsManager.Tests.dll
+Test run for F:\HotelReservationsManager\HotelReservationsManager\Tests\bin\Debug\net10.0\HotelReservationsManager.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed HotelReservationsManager.Tests.EmployeesControllerTests.Create_ValidEmployee_SavesToDatabase [682 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "Success"
+Actual:   "~/Views/Shared/Success.cshtml"
+           ↑ (pos 0)
+  Stack Trace:
+     at HotelReservationsManager.Tests.EmployeesControllerTests.Create_ValidEmployee_SavesToDatabase() in F:\HotelReservationsManager\HotelReservationsManager\Tests\EmployeesControllerTests.cs:line 40
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    10, Skipped:     0, Total:    11, Duration: 719 ms - HotelReservationsManager.Tests.dll (net10.0)
