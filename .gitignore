@@ -485,3 +485,5 @@ $RECYCLE.BIN/
 *.sqlite
 *.sqlite3
 database.db
+database.db-shm
+database.db-wal
