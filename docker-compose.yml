@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    container_name: hotel_management_app
+    network_mode: "host"
+    user: root
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - HOTEL_SETTINGS__ADMIN_NAME=admin
+      - HOTEL_SETTINGS__ADMIN_PASSWORD=123
+    volumes:
+      - ./database.db:/app/database.db:z
+    restart: always
+
