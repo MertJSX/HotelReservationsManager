@@ -1,6 +1,7 @@
 @model SystemForManagingHotel.Models.Reservation
 <form class="edit-menu" action="/edit-reservation/@Model.Id" method="post" id="edit-res">
     <h1>Промяна на резервация</h1>
+    <div asp-validation-summary="All" class="text-danger"></div>
     <label for="customerEgn">ЕГН на клиента:</label>
     <input type="text" value="@Model.CustomerEgn" name="CustomerEgn" placeholder="ЕГН на клиента" autocomplete="off"><br>
     <label for="room">Стая:</label>

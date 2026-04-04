@@ -119,6 +119,13 @@ namespace SystemForManagingHotel.Controllers
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "rooms";
 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Rooms";
+                ViewBag.Style = "/public/menu.css";
+                return View(input);
+            }
+
             var room = await _context.Rooms.FindAsync(id);
             if (room == null) return RedirectToAction("Index");
 

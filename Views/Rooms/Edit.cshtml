@@ -1,6 +1,7 @@
 @model SystemForManagingHotel.Models.Room
 <form class="edit-menu" action="/edit-room/@Model.Id" method="post" id="edit-room">
     <h1>Промяна на стая</h1>
+    <div asp-validation-summary="All" class="text-danger"></div>
     <label for="name">Име на стая:</label>
     <input type="text" value="@Model.Name" name="Name" placeholder="Име на стая" autocomplete="off"><br>
     <label for="capacity">Капацитет:</label>

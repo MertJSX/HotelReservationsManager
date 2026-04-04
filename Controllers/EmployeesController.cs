@@ -131,6 +131,13 @@ namespace SystemForManagingHotel.Controllers
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "employees";
 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Редактиране на служител";
+                ViewBag.Style = "/public/menu.css";
+                return View(input);
+            }
+
             var employee = await _context.Employees.FindAsync(id);
             if (employee == null) return RedirectToAction("Index");
 
