@@ -1,5 +1,6 @@
 <form class="create-menu" action="/create-room" method="post">
     <h1>Нова стая</h1>
+    <div asp-validation-summary="All" class="text-danger"></div>
     <label for="name">Име на стая:</label>
     <input type="text" name="Name" placeholder="Име на стая" autocomplete="off"><br>
     <label for="capacity">Капацитет:</label>

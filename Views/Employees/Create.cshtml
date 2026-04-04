@@ -1,9 +1,10 @@
 <form class="create-menu" action="/employees/create-employee" method="post">
     <h1>Нов служител</h1>
-    <input type="text" name="Username" placeholder="Потребителско име" autocomplete="off" required><br>
-    <input type="text" name="Realname" placeholder="Собствено Име" autocomplete="off" required><br>
-    <input type="email" name="Email" placeholder="Имейл" autocomplete="off" required><br>
-    <input type="text" name="Egn" placeholder="ЕГН" autocomplete="off" required><br>
-    <input type="password" name="Password" placeholder="Парола" autocomplete="off" required><br>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="text" name="Username" placeholder="Потребителско име" autocomplete="off"><br>
+    <input type="text" name="Realname" placeholder="Собствено Име" autocomplete="off"><br>
+    <input type="email" name="Email" placeholder="Имейл" autocomplete="off"><br>
+    <input type="text" name="Egn" placeholder="ЕГН" autocomplete="off"><br>
+    <input type="password" name="Password" placeholder="Парола" autocomplete="off"><br>
     <button type="submit">СЪЗДАЙ</button>
 </form>

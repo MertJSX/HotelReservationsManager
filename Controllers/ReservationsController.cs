@@ -80,6 +80,13 @@ namespace SystemForManagingHotel.Controllers
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "reservations";
 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Нова резервация";
+                ViewBag.Style = "/public/menu.css";
+                return View(reservation);
+            }
+
             _context.Reservations.Add(reservation);
             await _context.SaveChangesAsync();
 
@@ -149,6 +156,13 @@ namespace SystemForManagingHotel.Controllers
             if (!IsAuthenticated()) return RedirectToAction("Login", "Auth");
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "reservations";
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Редактиране на резервация";
+                ViewBag.Style = "/public/menu.css";
+                return View(input);
+            }
 
             var reservation = await _context.Reservations.FindAsync(id);
             if (reservation == null) return RedirectToAction("Index");

@@ -1,12 +1,17 @@
 @model SystemForManagingHotel.Models.Customer
 <form class="edit-menu" action="/edit-customer/@Model.Id" method="post" id="edit-emp">
     <h1>Промяна на клиент</h1>
+    <div asp-validation-summary="All" class="text-danger"></div>
     <label for="realname">Собствено Име:</label>
     <input type="text" value="@Model.Realname" name="Realname" placeholder="Собствено Име" autocomplete="off"><br>
     <label for="email">Имейл:</label>
     <input type="email" value="@Model.Email" name="Email" placeholder="Имейл" autocomplete="off"><br>
     <label for="egn">ЕГН:</label>
     <input type="text" value="@Model.Egn" name="Egn" placeholder="ЕГН" autocomplete="off"><br>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px;">
+        <label for="isAdult">Пълнолетен:</label>
+        <input type="checkbox" name="IsAdult" value="true" @(Model.IsAdult == true ? "checked" : "")>
+    </div>
     <button type="submit"><i class="fa-solid fa-floppy-disk"></i>Запази промените</button>
     <button type="button" class="bg-red" onclick="askDeleteQuestion()"><i class="fa-solid fa-trash"></i>Изтрий клиент</button>
 </form>

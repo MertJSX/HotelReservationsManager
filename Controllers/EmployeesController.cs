@@ -79,6 +79,13 @@ namespace SystemForManagingHotel.Controllers
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "employees";
 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Нов служител";
+                ViewBag.Style = "/public/menu.css";
+                return View(employee);
+            }
+
             var existing = await _context.Employees.FirstOrDefaultAsync(e => e.Username == employee.Username);
             if (existing != null)
             {
@@ -123,6 +130,13 @@ namespace SystemForManagingHotel.Controllers
             if (!IsAdmin()) return RedirectToAction("Index", "Home");
             ViewBag.Username = HttpContext.Session.GetString("username");
             ViewBag.Page = "employees";
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Title = "Редактиране на служител";
+                ViewBag.Style = "/public/menu.css";
+                return View(input);
+            }
 
             var employee = await _context.Employees.FindAsync(id);
             if (employee == null) return RedirectToAction("Index");

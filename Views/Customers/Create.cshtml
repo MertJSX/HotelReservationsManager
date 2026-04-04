@@ -1,7 +1,12 @@
 <form class="create-menu" action="/create-customer" method="post">
     <h1>Нов клиент</h1>
-    <input type="text" name="Realname" placeholder="Собствено Име" autocomplete="off" required><br>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="text" name="Realname" placeholder="Собствено Име" autocomplete="off"><br>
     <input type="email" name="Email" placeholder="Имейл" autocomplete="off"><br>
-    <input type="text" name="Egn" placeholder="ЕГН" autocomplete="off" required><br>
+    <input type="text" name="Egn" placeholder="ЕГН" autocomplete="off"><br>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px;">
+        <label for="isAdult">Пълнолетен:</label>
+        <input type="checkbox" name="IsAdult" value="true" checked>
+    </div>
     <button type="submit">СЪЗДАЙ</button>
 </form>

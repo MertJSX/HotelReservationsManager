@@ -1,6 +1,7 @@
 @model SystemForManagingHotel.Models.Employee
 <form class="edit-menu" action="/employees/edit-employee/@Model.Id" method="post" id="edit-emp">
     <h1>Промяна на служител</h1>
+    <div asp-validation-summary="All" class="text-danger"></div>
     <label for="username">Потребителско Име:</label>
     <input type="text" value="@Model.Username" name="Username" placeholder="Потребителско име" autocomplete="off"><br>
     <label for="realname">Собствено Име:</label>
